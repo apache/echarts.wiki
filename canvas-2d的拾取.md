@@ -10,59 +10,60 @@
 
 绕了一堆，具体到canvas中的实现
 
-+	创建一个看不见的同样大小的画布ghostCanvas
-<pre>
++ 创建一个看不见的同样大小的画布ghostCanvas
+
+```js
 var ctx = ghostCanvas.getContext("2d");
-</pre>
+```
 
 + 每次绘制场景的时候(先假设所有元素是线性存储的)，在ghostCanvas上也做一遍绘制
 
-<pre>
+```js
 var lookupTable = [];
 elements.forEach(function(el){
-	lookupTable.push(el);
-	var id = lookupTable.length;
-	var rgb = packId(id);
-	ctx.strokeStyle = ctx.fillStyle = 'rgb(' + rgb.join(',') + ')';
-	// 因为canvas的fillStyle, strokeStyle对所有path都是通用的
-	// 所以不需要在buildPath里做这些设置
-	el.buildPath(ctx);
+    lookupTable.push(el);
+    var id = lookupTable.length;
+    var rgb = packId(id);
+    ctx.strokeStyle = ctx.fillStyle = 'rgb(' + rgb.join(',') + ')';
+    // 因为canvas的fillStyle, strokeStyle对所有path都是通用的
+    // 所以不需要在buildPath里做这些设置
+    el.buildPath(ctx);
 });
 var imageData = ctx.getImageData(0, 0, ghostCanvas.width, ghostCanvas.height).data;
-</pre>
+```
 
 + 在mousemove或者click事件触发的时候，获取鼠标位置(x, y)的像素
 
-<pre>
+```js
 x = Math.max(Math.min(x, ghostCanvas.width));
 y = Math.max(Math.min(y, ghostCanvas.height)); 
 
-var offset = ((y-1) * ghostCanvas.width + (x-1))*4;
+var offset = ((y-1) * ghostCanvas.width + (x-1)) * 4;
 var r = imageData[offset];
 var g = imageData[offset+1];
 var b = imageData[offset+2];
 
 var id = unpackID(r, g, b);
 if (id > 0) {
-	// 最后拾取的元素
-	var el = lookupTable[id];
+    // 最后拾取的元素
+    var el = lookupTable[id];
 }
-</pre>
+```
 
 + pack和unpack
 
-<pre>
-function packID(id){
+```js
+function packID(id) {
     var r = id >> 16;
-    var g = (id - (r << 8)) >> 8;
-    var b = id - (r << 16) - (g<<8);
+    var g = (id - (r<<8)) >> 8;
+    var b = id - (r<<16) - (g<<8);
     return [r, g, b];
 }
 
-function unpackID(r, g, b){
+function unpackID(r, g, b) {
     return (r << 16) + (g<<8) + b;
 }
-</pre>
+```
 
 经典的Tiger SVG以及把它绘制到ghostCanvas上的结果。
 
@@ -73,7 +74,7 @@ function unpackID(r, g, b){
 
 ####AA的问题
 
-如果只是像上面那样实现的话，就会发现在鼠标移到一些边缘位置的时候会触发一些远在其它地方的元素的事件，非常蛋疼，造成这个问题的主要原因是因为canvas里的anti-aliasing, 原来这是个挺好的东西，可以减少画出来的图形的锯齿感，但是同样的因为边缘做了anti-aliasing，导致一些像素被插值了，最后unpack出来的id也成了另外的一个不想关的id。关于anti-alising，Steven Wittens的这篇[Make WebGL Dance](http://acko.net/files/fullfrontal/fullfrontal/webglmath/online.html)里的演示非常生动形象（顺便刚看到这个presentation的时候惊呆了）。
+如果只是像上面那样实现的话，就会发现在鼠标移到一些边缘位置的时候会触发一些远在其它地方的元素的事件，非常蛋疼，造成这个问题的主要原因是因为canvas里的anti-aliasing, 原来这是个挺好的东西，可以减少画出来的图形的锯齿感，但是同样的因为边缘做了anti-aliasing，导致一些像素被插值了，最后unpack出来的id也成了另外的一个不想关的id。关于anti-alising，Steven Wittens的这篇[Make WebGL Dance](http://acko.net/files/fullfrontal/fullfrontal/webglmath/online.html)里的演示非常生动形象。
 
 之前是直接获取像素的alpha值然后判断alpha值是不是255来判断是不是被插值的像素，是的话就直接丢弃了，宁可放过一百，也不能错杀一个，但是最近突然发现所有像素的alpha都是255了，一阵菊紧，不管是不是浏览器的原因，这种方式还是不靠谱，因为anti-alising主要针对的是一些边缘上的像素，例如上面那个虎头上黑毛的边缘，所以可以做一下简单的边缘检测，除了获取当前鼠标位置的像素点之外，再采样它周围的N个像素，如果几个像素之间区别比较大的话就是边缘，然后丢弃，也可以从这几个像素中找到出现频率最高的一个作为拾取的目标像素。因为采样只是一个简单的数组索引，所以多采样几个也没效率影响。
 
