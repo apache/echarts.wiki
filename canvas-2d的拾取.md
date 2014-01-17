@@ -1,4 +1,4 @@
-之前[canvas的包围盒计算](http://pissang.net/blog/?p=91)一文中说过canvas作为一个比较底层的api，除了画图，其它什么都做不了，同样也不能像svg那样提供方便的鼠标事件。
+之前[canvas的包围盒计算](https://github.com/ecomfe/echarts/wiki/canvas%E4%B8%ADbounding-box%E7%9A%84%E8%AE%A1%E7%AE%97)一文中说过canvas作为一个比较底层的api，除了画图，其它什么都做不了，同样也不能像svg那样提供方便的鼠标事件。
 
 模拟像dom那样的click，mouseover，mouseout等事件最关键的就是实现鼠标的拾取，如果只想像dom那样只做包围盒的拾取（鼠标在元素的包围盒里就触发事件）。在前文的基础上计算出每个图元的包围盒后就可以比较轻松的实现，但是如果想要做精确的拾取的话，就需要上一些奇技淫巧了，同样的根据不同类型的图形来说。
 
