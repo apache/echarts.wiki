@@ -7,7 +7,7 @@ ECharts相关常见问题，欢迎补充！
 
   问题探究：是否引用了其他css样式？ 
 
-  问题定位：【<!DOCTYPE> 类型的设置】例子中用的是<!DOCTYPE html> j2ee用的是jsp页面 按照这样设置在文件头<!DOCTYPE jsp>之后问题得到了解决
+  问题定位：【<!DOCTYPE> 类型的设置】例子中用的是<!DOCTYPE html> j2ee采用的是jsp页面 按照这样设置在文件头<!DOCTYPE jsp>之后问题得到了解决
 
 ### 关于Option设计
 + 占位
