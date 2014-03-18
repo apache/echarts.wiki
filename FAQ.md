@@ -3,7 +3,9 @@ ECharts相关常见问题，欢迎补充！
 ### 关于使用
 +  一、j2EE部署echarts时遇到的问题：
   问题描述：在ie8浏览器下查看demo发现toolbox位置出现一条浅蓝色的蓝条遮挡主了功能按钮。但切换Firefox时未出现问题。
+
   问题探究：是否引用了其他css样式？ 
+
   问题定位：<!DOCTYPE> 类型的设置：例子中用的是<!DOCTYPE html> j2ee用的是jsp页面 按照这样设置在文件头<!DOCTYPE jsp>之后问题得到了解决
 
 ### 关于Option设计
