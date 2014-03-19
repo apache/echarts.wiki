@@ -18,5 +18,5 @@ ECharts相关常见问题，欢迎补充！
 
 ### 拓展地图数据的方法
  [黄平](http://my.oschina.net/u/3293)找到一种自己拓展地图的方法了，刚刚试着转换了一次，数据格式是对的。推广一下。
-1. 首先用arcmap将shp转换为json格式 
-2. http://esritogeo.herokuapp.com/ 将得到的json文件到这个网址上去转换为geojson格式。 
++ 首先用arcmap将shp转换为json格式 
++ http://esritogeo.herokuapp.com/ 将得到的json文件到这个网址上去转换为geojson格式。 
