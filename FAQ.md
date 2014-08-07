@@ -90,6 +90,41 @@ ECharts相关常见问题，欢迎补充！
  - 一个完整的option中，除数据选项是必须外，另外两种选项可选：公共选项如果不传入就默认使用conifg里的标准属性；组件选项和公共选项不同，组件选项如果不传入就是不使用这个组件，如果传入则会将传入的每一项配置跟config进行merger。另外，ec支持主题，所谓的主题就是一个更高优先级的config。所以最终的'option = coinfg + theme + 传入的option'，优先级就是越往后越高。
  - option跟图像内容的一一对应
 
-### ec大多数组件都能支持称为“九宫格自由布局”的方式，怎么理解？那些组件支持？
+### ec大多数组件都能支持称为“九宫格自由布局”的方式，怎么理解？
 
 - ec的大多数组件都可以自由灵活的布局和定位，通过对x（'center'|'left'|'right'（number）），y('top','bottom','center'(number))以及textAlign（'left','right','center'）属性进行设置可以把页面划分为9个区域，将组件定位在任意一处。x和y除了支持语义文本外，还支持传入数值做绝对定位，比如：{x:100, y:100}。有个别组件还能支持百分比,例如，x：‘10%’ 代表横向定位在总宽度*10%的位置。注意js数据类型没有‘10%’百分比这一说，设置时是字符串，内部逻辑会处理为百分比。
+
+### Formatter是万金油，可以实现高度个性化的需求，哪些地方支持formatter？
+- formatter是做文本格式化用的。因为不可能内置文本显示来满足所有的需求，所以利用formatter来进行个性化的定制则显得尤为重要和灵活。formatter不仅能满足格式要求，还可用于满足图形化的需求。
+最常应用的地方有：`tooltip`、`axisLabel`、`itemStyle.*.label.formatter`。
+- tooltip中的formatter
+tooltip中的formatter比较特殊，因为tooltip是一个dom，formatter返回的是一个html片段，也因为是html片段，所以形式可以相当灵活，你可以返回一个表格、一张图片、甚至嵌入一个iframe去引用另外一个页面。同时formatter支持function，能用function的地方你基本就可以为所欲为，不仅做图形图像的处理，还可以利用这个回调做些额外的业务逻辑，比如计算、上传数据、调用自己的方法获取额外的显示内容（ajax）等等。
+- axisLabel中的formatter
+可以利用formatter个性化x/y轴上的label显示，比如：格式化为多少多少万，多少多少度  
+(1) 利用模板
+<pre><code>
+axisLabel:
+{
+  formatter: '{value} °C'
+}
+</code></pre>
+(2) 利用函数
+<pre><code>
+function(value){
+       return Math.round(value)+"万";
+}
+</pre></code>
+再比如，格式化为时间格式
+<pre><code>
+xAxis : [
+    {
+        axisLabel : {
+            formatter: function (timestamp) {
+                var d = new Date(timestamp);
+                var s = d.getMonth() + '月' + d.getDate() + '日';
+                return s;
+            }
+        }
+    }
+]
+</code></pre>
