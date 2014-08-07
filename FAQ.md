@@ -64,3 +64,7 @@ ECharts相关常见问题，欢迎补充！
     - 为ECharts准备一个具备大小（宽高）的Dom（当然可以是动态生成的）
     - 为模块加载器配置echarts的路径，从当前页面链接到echarts.js
     - 动态加载echarts然后在回调函数中开始使用
+
+### 如何初始化出一个ECharts实例？
+-  使用init函数，根据引入方式的不同在合适的时机通过ec接口调用。请戳官方文档 [初始化](http://echarts.baidu.com/doc/doc.html#初始化)。  
+
