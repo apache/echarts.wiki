@@ -98,7 +98,15 @@ ECharts相关常见问题，欢迎补充！
 - formatter是做文本格式化用的。因为不可能内置文本显示来满足所有的需求，所以利用formatter来进行个性化的定制则显得尤为重要和灵活。formatter不仅能满足格式要求，还可用于满足图形化的需求。
 最常应用的地方有：`tooltip`、`axisLabel`、`itemStyle.*.label.formatter`。
 - tooltip中的formatter
-tooltip中的formatter比较特殊，因为tooltip是一个dom，formatter返回的是一个html片段，也因为是html片段，所以形式可以相当灵活，你可以返回一个表格、一张图片、甚至嵌入一个iframe去引用另外一个页面。同时formatter支持function，能用function的地方你基本就可以为所欲为，不仅做图形图像的处理，还可以利用这个回调做些额外的业务逻辑，比如计算、上传数据、调用自己的方法获取额外的显示内容（ajax）等等。
+tooltip中的formatter比较特殊，因为tooltip是一个dom，formatter返回的是一个html片段，也因为是html片段，所以形式可以相当灵活，你可以返回一个表格、一张图片、甚至嵌入一个iframe去引用另外一个页面。同时formatter支持function，能用function的地方你基本就可以为所欲为，不仅做图形图像的处理，还可以利用这个回调做些额外的业务逻辑，比如计算、上传数据、调用自己的方法获取额外的显示内容（ajax）等等。    
+
+- 如何在formatter中获取回调参数以外的数据？  
+formatter不管是使用模板还是函数,回调变量都是有限的,那么如何获取回调参数以外的数据呢？举个[例子](http://echarts.baidu.com/doc/example/map1.html)
+
+    ![map1](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/map1.jpg)  
+如上图所示，iphone3、iphone4在新疆的销售数量在回调给tooltip时只会给出一个总量，如果我需要分别显示iphone3是多少，iphone4是多少怎么办？目前版本的回调变量中并不支持，我们怎么满足这个需求？
+答案就是利用option，option是你传给ECharts的，如果任何地方的回调变量或数据不能满足你的需求，那么直接从你自己的option里找数据就可以了,这里可以有很多技巧，比如利用函数闭包把option圈在里面，或者使用myChart（图表实例）.getOption()方法。tooltip漏了一个升级，其实事件响应里的this指针都应该指向当前图表实例，下次升级补上后在formatter函数中的this就是图表实例，这样只要使用this.getOption（）就能拿到当前的option了。
+
 - axisLabel中的formatter
 可以利用formatter个性化x/y轴上的label显示，比如：格式化为多少多少万，多少多少度  
 (1) 利用模板
@@ -128,3 +136,115 @@ xAxis : [
     }
 ]
 </code></pre>
+
+### Symbol是什么？哪些地方用到symbol？
+- 标志图形类型（循环使用）[SymboList](http://echarts.baidu.com/doc/doc.html#SymbolList)  
+SymbolList：'circle' | 'rectangle' | 'triangle' | 'diamond' |'emptyCircle' | 
+- 大多用在series数据表示+线段节点上  
+比如：数据标线的端点、数据标点、折线图，散点图、时间轴当前点、力导图的两端。
+文档里提到Symbol还支持五种特别的标志图形：’heart(心形)’、’droplet(水滴)’、’pin(标注)’、’arrow（箭头）’、’star(五角星)’，star可以变换为你想要的n角星,例如’start6’就是六角星，这里n要大于等于3才行。另外Symbol从1.3.5开始支持自定义图片，格式为’image://’+’图片路径’。Symbol配合的好的话，可以做出很精美的东西，比如墨迹天气气温变化曲线上的symbol用锐角三角表示风向或者气象。
+
+### 怎么控制直角系图表的大小？比如我需要一个混搭图表，只希望直角系处在图表的右侧并且只占据一半的显示空间（宽度一半，满高度）？ 
+- 利用grid的x指定百分比就行了
+<code>
+grid:{
+	x:'50%'
+}</code>
+
+### 如何去掉直角系后面的网格？如何定制这些网格，比如间隔数量？间隔阴影？间隔线多种颜色？
+- 网格由三部分组成： grid、splitLine和splitArea。 
+  - grid的边框是网格外轮廓
+  - 横纵轴的splitLine（间隔线）和splitArea（间隔阴影）是内部网格，这两个属性都会受到splitNumber的影响（间隔数），通过show控制显示，color都支持rgba，所以也可以通过设置透明色实现隐藏（或者间隔隐藏），而且这两属性都支持颜色数组实现间隔区分，可以做出很具特色的图表（比如区间渐变）。
+
+### 数值轴默认都是从0开始的，如何摆脱0值控制聚焦大值域空间或者我希望的显示空间？
+- scale用来脱离0值聚焦到真实数据的min、max区间。
+- 另外一种方式就是直接指定min、max。min、max传的是数值，不是字符串噢！
+
+### 如何让折线图呈现时处在图表的中部（也就是说上下留空，数值轴计算得到最大最小值与折线数据中的最大最小值有一定间隔）？
+- 通过axis.boundaryGap选项控制，如`yAxis: [ { boundaryGap:[0.05,0.05] } ]`，这个值没做百分比转化，要求是用一个小于1的数代表百分比，所0.05值得就是5%，不转化为百分比理解也行，可以理解为最终的max = 数值max * （1 + 0.05） 。
+专业的图表有这个讲究，就是不顶天不立地（上下留空），让折线显示在直角系的中部并占据80%左右的空间，最多0.1=10%就很多了，5%左右就很好看。
+
+### 怎么控制柱形图上柱形间的间距？如何实现下面这种两效果？
+  ![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/image002.png)
+  ![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/image001.png)
+
+- 第一种：barGap：’-30%’或是设置成负的值-30。
+- 第二种：barCategoryGap:'100%', 设置成’0%’也可以的。
+- barGap是多个系列间柱形的间距，支持负值，那个覆盖的小效果就是一个负值实现的。
+- barCategoryGap是类目间距，可以控制柱形在类目间的距离。你会发现当barCategoryGap设置很大效果就跟设置为0一样了，主要原因是当无法满足用户设定时将忽略这个设置并用0取替。
+
+### 如何利用dataZoom实现按需加载特定区间数据？比如显示一个全年的趋势作为dataZoom，仅加载当前选定的区间数据？dataZoom交互发生区间变化后按需请求特定区间数据并加载？
+
+### 散点图如何启用大规模数据模式
+  ![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/large.jpg)
+- 结合原理理解
+<pre><code>if (large && dataLength > 2000) {
+ 大规模模式
+}
+else {
+ 普通模式
+}<code><pre>  
+- 当缩放到少于阀值时就没必要还用大规模模式了。
+
+### 如何控制饼图的显示位置和大小？如果需要在一个长方形区域内同时左右对称的显示两个饼图改怎么设置？
+- 通过series.center选项定位圆心来控制位置(可以是'..%',数)
+- 通过series.radius选项设置半径来控制大小(可以是'..%',数)
+- 在一个长方形区域内同时左右对称的显示两个饼图:  
+将两个饼图的center的第一个分量分别设置成"x%"和"(100-x)%":两个百分数相加等于1就行，例如：
+ `series : [{center : ['25%', '50%'],}{center : ['75%', '50%'],}] `
+- 通过位置和半径的配合就能做出嵌套饼图、环形图。
+### 饼图如何变成环形图？如何变成南丁格尔玫瑰图？玫瑰图有几种模式？在数值影射到图形上有什么区别？
+- 在radius属性中设置：传输组实现环形图，[内半径，外半径]
+- 设置series.roseType选项即可变成南丁格尔玫瑰图
+- 玫瑰图有两种模式-'radius'（半径模式） | 'area'（面积模式）
+- 两种模式在数值影射到图形上的区别是：
+  - 'radius':角度还是百分比的占比，只是加上把数据到半径的映射，所以视觉（面积）上是放大了比例的，可以有突出显示的效果。radius是半径模式。
+  - 'area'：角度是相等的，数值被映射为半径的开方，面积比例跟数据比例是对应的，但人眼并不能很好的比较出面积大小的区别，所以面积模式的玫瑰图一般建议先对数据做好排序以便直接比较。Area是面积公式。
+### 饼图的标签文本可以显示到什么地方？通过什么配置控制？如何让文本标签显示为百分比数值？
+- 饼图的标签文本可以显示到内部、外部和中心.
+- 通过position选项控制（'outer'外部，'inner'内部，'center'中心）
+- 通过formatter可使文本标签显示为百分比数值,如：
+<pre><code>
+itemStyle :
+ { 
+   normal : 
+   { 
+     label : 
+     {
+         formatter : 
+              function (seriesName, dataName, dataValue, percent) {
+                return ....
+              }
+      },
+    }
+ }</code></pre>
+
+### 如何控制雷达图的位置和大小？怎么让雷达图的数据多边形连线变成虚线？怎么变成填充雷达图？
+- 通过polar.center选项定位圆心来控制位置
+- 通过polar.radius选项设置半径来控制大小
+- 通过series.data.itemStyle.normal/emphasis.lineStyle.type来控制选项多边形连线,设为dashed即为虚线。
+- 通过series.data.itemStyle.normal/emphasis.areaStyle控制填充。
+
+### 如何控制仪表盘的位置和大小？
+- 通过series.center选项定位圆心来控制位置
+- 通过series.radius选项设置半径来控制大小
+
+### 如何控制漏斗图的位置和大小？min/max/minSize/maxSize怎么理解？
+- 通过`series.x/y/x2/y2`控制漏斗图的位置和大小,也可通过`series.width/height`来控制大小
+- minSize/maxSize控制的是漏斗图最大最小值占到总宽度的比例，min/max 控制的是最大最小值。
+- min、max好理解就是数值大小。  
+  ![funnel1](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/funnel1.jpg)   
+minSize、maxSize默认是0,100%时，与上图一样，代表的是数值映射到总宽度的比例。
+- 如果需要最小值的图形并不是尖端三角，可设置minSize实现  
+  ![funnel2](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/funnel2.jpg)
+  这样的好处是当做图表拼接和计算尖端。
+比如在上面这个图下面接下一个漏斗图，两个图的宽度一致的，这样下面一个漏斗的maxSize设置为20%，等于上一个的minSize就接起来了。  
+![funnel3](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/funnel3.jpg)
+
+
+
+
+
+
+
+
