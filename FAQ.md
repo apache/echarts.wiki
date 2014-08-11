@@ -192,14 +192,16 @@ else {
 - 在一个长方形区域内同时左右对称的显示两个饼图:  
 将两个饼图的center的第一个分量分别设置成"x%"和"(100-x)%":两个百分数相加等于1就行，例如：
  `series : [{center : ['25%', '50%'],}{center : ['75%', '50%'],}] `
-- 通过位置和半径的配合就能做出嵌套饼图、环形图。
+- 通过位置和半径的配合就能做出嵌套饼图、环形图。  
+
 ### 饼图如何变成环形图？如何变成南丁格尔玫瑰图？玫瑰图有几种模式？在数值影射到图形上有什么区别？
 - 在radius属性中设置：传输组实现环形图，[内半径，外半径]
 - 设置series.roseType选项即可变成南丁格尔玫瑰图
 - 玫瑰图有两种模式-'radius'（半径模式） | 'area'（面积模式）
 - 两种模式在数值影射到图形上的区别是：
   - 'radius':角度还是百分比的占比，只是加上把数据到半径的映射，所以视觉（面积）上是放大了比例的，可以有突出显示的效果。radius是半径模式。
-  - 'area'：角度是相等的，数值被映射为半径的开方，面积比例跟数据比例是对应的，但人眼并不能很好的比较出面积大小的区别，所以面积模式的玫瑰图一般建议先对数据做好排序以便直接比较。Area是面积公式。
+  - 'area'：角度是相等的，数值被映射为半径的开方，面积比例跟数据比例是对应的，但人眼并不能很好的比较出面积大小的区别，所以面积模式的玫瑰图一般建议先对数据做好排序以便直接比较。Area是面积公式。  
+
 ### 饼图的标签文本可以显示到什么地方？通过什么配置控制？如何让文本标签显示为百分比数值？
 - 饼图的标签文本可以显示到内部、外部和中心.
 - 通过position选项控制（'outer'外部，'inner'内部，'center'中心）
@@ -241,7 +243,67 @@ minSize、maxSize默认是0,100%时，与上图一样，代表的是数值映射
 比如在上面这个图下面接下一个漏斗图，两个图的宽度一致的，这样下面一个漏斗的maxSize设置为20%，等于上一个的minSize就接起来了。  
 ![funnel3](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/funnel3.jpg)
 
+### 力导向布局里各个参数对布局结果有什么影响？调整 gravity 和 scaling 两个参数对布局的效果有什么区别？
+- 力导图布局的算法很直白，就是通过对物理的模拟，任意两个节点之间存在一个斥力，任意一条边会对邻接节点存在一个引力。
+每次迭代的时候，就会计算一次所有节点的受力，然后算出速度之后更新它的位移，迭代到一定次数之后每个节点的受力会趋向平衡，就会形成一个大致的形状。
+- 直观上来讲，scaling 越大整个图最后稳定下来的时候就越大；gravity 越大所有节点受到的向心力也越大，最后图稳定下来的时候就越小。但是如果试一下的话可以发现在把 scaling 参数调小的时候，不光是节点往中心靠拢了，节点之间也更加靠拢了。
+- 向心力的中心是通过 center 参数指定的，配合 center 和 scaling 可以实现力导向和饼图等的混搭。
 
+### ECharts内置支持多少种地图类型？什么是子区域模式？加上子地图类型一共能支持多少内置地图类型？
+- 地图内置支持world，china及全国34个省市自治区（省市自治区的mapType直接使用简体中文）。
+- 子区域模式是指，通过主地图类型扩展出所包含的子区域地图，格式为’主地图类型|子区域名称'
+- 加上子地图类型大概支持780+个地图类型：world+china+34个省市自治区+226个国家子地图+中国34个省市子地图+ +15（安平均15个市区每省市计算）*34个市区子地图~ 780+个。
+- 子地图作为图形辅助型功能在增强视觉表现和记忆方面很有帮助，比如做出这样的应用
+![子地图](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/map_single.png)
+
+### 什么场景下使用mapValueCalculation？
+- mapValueCalculation:’sum’地图数值计算方式，默认为求和，可以选择为’sum(总数)’|’average(均值)’
+- 在有多个series的情况下，需要显示它们的平均值时需要mapValueCalculation，如显示3天的平均销量等。
+
+### nameMap怎么用？常用在什么场景下？textFixed和geoCoord参数有什么用？
+- nameMap用于自定义地区的名称的映射
+- 使用场景：
+  - 默认地名不满足需求下需要个性化地名。
+  - 将不同的国家地区，映射成同一个名称的话，可以看作一个group（像金砖四国，北约国家之类的）。
+  - 国际化语言转换。
+- textFixed：地区的名称文本位置修正，对于少量的文本进行修改，比如北京、天津的位置挨着，不好区分，可以分别指定显示位置。数值单位为像素（区别于geoCoord，后者是用经纬度坐标，来定位需要进行文本标注的位置）
+
+### 如何指定特定区域的填充颜色？怎么指定启用selectedMode后的选中填充颜色？
+- 使用`series.data.itemStyle.normal.areaStyle.color`指定特定区域颜色，如：
+<pre><code>
+series[
+    {
+        data: [
+            {
+                name: '新疆',
+                itemStyle: {
+                    normal: {
+                        areaStyle: {
+                            color: '#fff'
+                        },  
+                    }
+                },     
+            }
+        ]
+    }
+]</code></pre>可使选中后为透明
+
+###  如何用标签式引入的方式引入echarts并扩展出地图类型?
+- 扩展方式应该是 echarts.util.mapData.params.params.xx = {…}  
+`<script type="text/javascript" src="echarts-plain-original-map.js">
+</script>`      
+`<script src="jquery-1.8.2.min.js"></script>`  
+`<script type="text/javascript">`
+<pre><code>
+echarts.util.mapData.params.params.UK = {
+    getGeoJson: function (callback) {
+       $.getJSON('UK_geo.json',callback);
+    }
+}
+...
+</script>
+</code>
+</pre>
 
 
 
