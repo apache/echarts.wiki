@@ -1,5 +1,5 @@
 ECharts相关常见问题，欢迎补充！
-
+====
 ### 关于使用
 +  一、j2EE部署echarts时遇到的问题：
 
@@ -73,13 +73,108 @@ ECharts相关常见问题，欢迎补充！
 
 - setOption函数的第二个参数是一个Boolean值，代表notMerge，用来做差异合并。差异合并指的是默认进行merge操作，只改变希望改变的，没有传参设置的部分使用上一次的值。如果不需要差异合并，可以通过notMerge参数为true阻止与上次option的合并。有些场景确实需要notMerge，比如当两次操作的数据长度不一时，默认第二次传入的数据会跟上一次的merge，这时如果第二次的数据比第一次的长倒是没事，如果短了，那么假设第一次你给ec传了10个数，但原来是20个数，最终产出就是第二次的10个加上第一次的后10个。
 
-### 如何动态增加数据？增加标注？增加标线？
-- 增加数据：addData 
-- 增加标注：addMarkPoint
-- 增加标线：addMarkLine
-  
+### 如何动态增加标注？
+- A:使用addMarkPoint函数，共有两个参数，第一个参数是seriesIdx 系列索引(Number) ,第二个参数是标注的数据内容数组，详细参见[series.markPoint](http://echarts.baidu.com/doc/doc.html#SeriesMarkPoint)以及series.markPoint.data。
+(a)饼图、雷达图、力导、和弦图中  
+    最直接的数据项可直接指定标注位置（x，y）以及相关名称（name）和值（value）
+```
+   myChart.addMarkPoint(0,{data:[{type:'max',}]})
+```
+(b)直角坐标系的图表如折线、柱形、K线、散点图  
+(1) 通过直接指定位置外，如果希望标注基于直角系的定位，可以通过xAxis，yAxis实现，这两个值都会根据坐标轴类型以及传入参数的不同自动换算 
+```
+var markPoint= {
+    symbol: 'heart',
+    symbolSize: 12,
+    effect: {
+        show: true,
+        loop: true,
+        period: 15,
+        scaleSize: 2,
+        color: null,
+        shadowColor: null,
+        shadowBlur: 0
+    },
+    itemStyle: {
+        normal: {
+            label: {
+                show: false
+            }
+        }
+    },
+    data: [
+        {
+            name: 'age',
+            value: '45',
+            x: 700,
+            y: 400
+        }
+    ]
+}
+myChart.addMarkPoint(0,markPoint);
+```
+![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/markPoint2.png)  
+(2)可以直接使用如下几个开箱即用的特殊点标注
+```
+myChart.addMarkPoint(0,{
+    data: [
+        {
+            type: 'max',
+            name: '最大值'
+        },
+        {
+            type: 'min',
+            name: '最小值'
+        }
+    ]
+})
+```
+![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/addMarkPoint1.png)  
+(c) 地图
+标注数据比较特殊也最为常用的地图上，除了直接位置定位外，如果希望基于地理坐标标注，并且能够随地图漫游缩放，需要为markPoint提供一份geoCoord。
+
+### 如何动态增加标线？
+- A:使用addMarkLine函数，第一个参数是seriesIdx 系列索引(Number) ,第二个参数是标线对象，是一个二维数组。具体参见[SeriesMarkLine](http://echarts.baidu.com/doc/doc.html#SeriesMarkLine)以及SeriesMarkLine.data
+(a)饼图、雷达图、力导、和弦图  
+标线的数据内容数组，最直接的数据项可直接指定标线起始和结束位置（x，y）以及相关名称（name）和值（value），数组第一层表示有几条markline,第二层表示每一条markline的起点和终点。
+(b)直角坐标系的图表如折线、柱形、K线、散点图
+（1）标线可基于直角系的定位，通过xAxis，yAxis实现，这两个值都会根据坐标轴类型以及传入参数的不同自动换算。  
+（2）支持直接使用几个开箱即用的特殊点作为标线，支持最大（小/平均）值水平线或垂直线  
+```
+myChart.addMarkLine(0, { data : [ [ {xAxis:0,yAxis:2200}, {xAxis:10,yAxis:2300} ] ] })；
+
+```
+(c) 地图    
+如果希望基于地理坐标标线，并且能够随地图漫游缩放，需要为markLine提供一份geoCoord。
+```
+var markLine = {
+                smooth:true,
+                effect:{
+                    show: true,
+                    scaleSize: 1.5,
+                    period: 1.5,
+                    color: '#fff'
+                },
+                itemStyle : {
+                    normal: {
+                        borderWidth:1,
+                        color: 'gold',
+                        lineStyle: {
+                            type: 'solid'
+                        }
+                    }
+                },
+                data : [
+                    [
+                        {name:'上海', geoCoord:[121.4648,31.2891]}, 
+                        {name:'东莞', geoCoord:[113.8953,22.901]}
+                    ]
+                ]
+            }
+myChart.addMarkLine(0,markLine)
+```
 ### 视图大小发生变化图表会自动响应吗？
-- ec并没有直接响应区域大小的变化从而自动resize，为了优化内存，echarts提供响应dom变化这个能力（resize 方法），使用方根据自己的需要在合适的时机调用即可，如果他不需要就不调用，什么事都没发生。
+- ec并没有直接响应区域大小的变化从而自动resize，为了优化内存，echarts提供响应dom变化这个能力（resize 方法），使用方根据自己的需要在合适的时机调用即可，如果他不需要就不调用，什么事都没发生。如果你想让线图自适应屏幕大小，那么使Div自适应，然后根据你业务需求在你认为合适的时机调用实例的resize方法就行，通常可以绑定到window.resize上。
  
 ### clear和dispose的区别？
 - clear：图表清空，清空后实例可用
@@ -122,20 +217,7 @@ function(value){
        return Math.round(value)+"万";
 }
 </pre></code>
-再比如，格式化为时间格式
-<pre><code>
-xAxis : [
-    {
-        axisLabel : {
-            formatter: function (timestamp) {
-                var d = new Date(timestamp);
-                var s = d.getMonth() + '月' + d.getDate() + '日';
-                return s;
-            }
-        }
-    }
-]
-</code></pre>
+
 
 ### Symbol是什么？哪些地方用到symbol？
 - 标志图形类型（循环使用）[SymboList](http://echarts.baidu.com/doc/doc.html#SymbolList)  
@@ -306,7 +388,76 @@ echarts.util.mapData.params.params.UK = {
 </pre>
 
 
+### 在使用echarts的过程中，出现tooltip中的内容格式器formatter，地图 : a（系列名称），b（区域名称），c（合并数值）, d（无）。地图C合并数值，目前是否有方法能提取出非合并数值？
+- 这是一个地图的tooltip格式化相关问题，其实就是解决“如何在formatter中获取回调参数以外的数据？”的问题。Option在手，通过name就能从各个series里取出来，以[map1](http://echarts.baidu.com/doc/example/map1.html)为例：
+```
+formatter:function(params) {
+	var res = params [1] +'</br>All：'+ params[2] +'</br>';
+	//get series
+	var series = myChart.getOption().series;
+	//get data in series[i]
+	for(var i=0; i<myChart.getOption().series.length;i++){
+		var dataArr = series[i].data;
+		for(var j=0;l = series[i].data.length,j<l;j++) {
+			if(dataArr[j].name == params[1]){
+				res+=series[i].name+':'+dataArr[j].value+'</br>'
+			}
+		}
+	}
+	return res;
+}
+```
+效果如图所示：  
+![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/formatter.png)
 
+### 怎么调整图表与外边框的间距?
+- Q:在给定的dom元素相对较小的情况下，如何生成图表能够按比例填充四周，看起来更加饱满一些?
+- A:使用grid，见[文档](http://echarts.baidu.com/doc/doc.html#Grid)。x,x2,y,y2都支持百分比和固定值,如下图所示![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/grid.jpg)
 
+### 关于数据层剥离
+- Q:highchar上面只需要设置一个起始时间点和间隔的粒度，X时间轴上会自动的根据数据来显示，echart是否也有这种设置，不必要每一个点都指定时间？
+- A:ECharts没有内置时间数据格式化等相关逻辑，在我们设计初衷这属于数据层的问题，数据驱动图表而不希望依赖图表格式化数据，虽然使用起来没hc那么爽，但这样分层会更加灵活和通用，利用一个function就可以搞定,像hicharts那样自动解析成日期格式。
+```
+再比如，格式化为时间格式
+xAxis : [
+    {
+        axisLabel : {
+            formatter: function (timestamp) {
+                var d = new Date(timestamp);
+                //设置
+                var s = d.getMonth() + '月' + d.getDate() + '日';
+                return s;
+            }
+        }
+    }
+]
+```
+### 关于事件驱动
+- Q:ECharts能否支持如下功能，当点击图形上某个点的时候，通过事先在图形上设置的参数，能够实现点击图形上的某个点，跳转到一个具体的页面上，从而实现直接通过点击图形的 异常点，进入数据分析页面，提高定位问题的效率。
+![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/%E4%BA%8B%E4%BB%B6%E7%82%B9%E5%87%BB.png)
+- A:Echarts有事件，响应点击事件就行，回调参数足以区分确定url链接参数。
+```
+//模块化引入方式
+var ecConfig = require('echarts/config');//标签是引用方式：var ecConfig = echarts.config;
+//callback function
+function jumpToAnalyse(param) {
+    window.open("http://www.baidu.com?time="+param.name)
+}
+//bind event
+myChart.on(ecConfig.EVENT.CLICK, jumpToanalyse);
+```
+事件参数param的结构如下图  
+![](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/eventParam.png)
 
+### Q: 1.4的不支持linux下边的firefox浏览器？请问怎么解决?
+- A: Linux下firefox 动画支持有问题，把animation设置为false就行
 
+### Q: 如果横向坐标轴数据太多,则会隐藏某些数据,可不可以让他上下错开显示 而不是隐藏呢？
+- A: axisLabel ，interval为0全部显示，formatter通过间隔换行（加入’\n’）就可以了，如下图所示
+![类目轴显示技巧](https://github.com/suikaxin/ECharts_wiki_img/blob/master/faq_img/%E7%B1%BB%E7%9B%AE%E8%BD%B4%E6%98%BE%E7%A4%BA%E6%8A%80%E5%B7%A7.png)
+
+### Q:在使用echart的过程中，想在坐标轴的参数name上标记该坐标轴的单位，比如平方米（m2）,是否允许该表示平方的2，表示为上标。Echart是否支持这种显示？
+- A: 不支持上下标字体
+
+### Q:工业上经常使用多坐标轴趋势图。以便应付一幅趋势图上的变量拥有不同的量纲。Echart是否有计划支持多轴?
+- A: 虽然业界有很多支持，但直角系下多轴显示并不被认为是个好的表现形式，主要是线与轴的关联思维成本太高了，目前echarts最多支持4轴，同方向2轴，已经用满了直角系的四个方向，我们没计划增加。其实在我们的使用中发现，经过数据层面的预处理，其实1条轴足以同时表现任意多不同量纲的的数据，axisLabel的formatter能力是很强的，可以试试数值映射在同一轴上。
