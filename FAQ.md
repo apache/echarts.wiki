@@ -1,7 +1,7 @@
 ECharts相关常见问题，欢迎补充！
 ====
 **Table of Contents** 
-
+  - [ECharts免费吗？](#ECharts免费吗？)
   - [如何使用ECharts？](#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8echarts)
     - [ECharts能够支持哪些图表和组件？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
     - [ECharts有哪些特性？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
@@ -66,6 +66,10 @@ ECharts相关常见问题，欢迎补充！
     - [是否考虑图表多轴](#是否考虑图表多轴)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+## ECharts免费吗？
+
+是的，即便您是要用到您的商业系统中也是免费的。ECharts基于BSD协议开源，具体的license[点此](https://github.com/ecomfe/echarts/blob/master/LICENSE.txt)
 
 ## 如何使用ECharts？
 ### ECharts能够支持哪些图表和组件？
