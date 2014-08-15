@@ -331,9 +331,9 @@ myChart.addMarkLine(0,markLine)
 - A： ec并没有直接响应区域大小的变化从而自动resize，为了优化内存，echarts提供响应dom变化这个能力（resize 方法），使用方根据自己的需要在合适的时机调用即可，如果他不需要就不调用，什么事都没发生。如果你想让线图自适应屏幕大小，那么使Div自适应，然后根据你业务需求在你认为合适的时机调用实例的resize方法就行，通常可以绑定到window.resize上。
  
 ### dispose
-- Q: clear和dispose的区别？
+- Q: clear和dispose的区别？  
 - A: clear：图表清空，清空后实例可用;dispose：图表释放，释放后实例不再可用
-===
+
 ## 选项
 ### 一个完整的option包含什么？可以归纳为几类？
  - option可归纳为公共选项,组件选项,数据选项三类。
