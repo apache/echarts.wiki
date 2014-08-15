@@ -9,6 +9,7 @@ ECharts相关常见问题，欢迎补充！
     - [如何引入ECharts？](#%E5%A6%82%E4%BD%95%E5%BC%95%E5%85%A5echarts)
     - [如何初始化出一个ECharts实例？](#%E5%A6%82%E4%BD%95%E5%BC%95%E5%85%A5echarts)
     - [j2EE部署echarts时遇到的问题](#j2ee部署echarts时遇到的问题)
+    - [初始化宽高ready](#初始化宽高ready)
   - [数据驱动](#数据驱动)
     - [Formatter](#formatter)
       - [tooltip中的formatter](#tooltip中的formatter)
@@ -115,6 +116,16 @@ ECharts相关常见问题，欢迎补充！
 
 -  问题定位：【<!DOCTYPE> 类型的设置】例子中用的是<!DOCTYPE html> j2ee采用的是jsp页面 按照这样设置在文件头<!DOCTYPE jsp>之后问题得到了解决
 
+### 初始化宽高ready
+
+- Q: 一个页面中多个tab，每个tab默认都加载一个饼图，发现使用init("main1")初始化图表时，默认会设置为height:100px;width:100px；而不是预期的使用父dom节点的宽高。    
+```
+     <div  style='width:300px;height:300px;display:none;'>
+        <div id=“main1”style="height:100%;width:100%">
+        </div>
+     </div>
+```
+- A: init前需要保证dom的大小已经ready，当通过jq 插件做tab切换时会有css3动画，虽然我们已经是在tab切换的事件中才初始化图表，但由于动画的存在，ec 初始化时可能宽高并未ready 从而出现问题：在echarts初始化时动画还没结束甚至还没开始，ec应该拿到了为0的宽高，只能尽其力给了个100的宽高。解决方案是，如果你的宽高固定，你可以把main1的width、height直接设成目标值，或者延迟初始化，待jq切换完dom宽高ready后再init。
 
 ## 数据驱动
 
