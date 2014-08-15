@@ -2,12 +2,12 @@ ECharts相关常见问题，欢迎补充！
 ====
 **Table of Contents** 
 
-  - [如何使用ECharts？](#如何使用echarts？)
-    - [ECharts能够支持哪些图表和组件？](#echarts能够支持哪些图表和组件？)
-    - [ECharts有哪些特性？](#echarts有哪些特性？)
-    - [ECharts更新日志在哪里？](#echarts更新日志在哪里？)
-    - [如何引入ECharts？](#如何引入echarts？)
-    - [如何初始化出一个ECharts实例？](#如何初始化出一个echarts实例？)
+  - [如何使用ECharts？](#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8echarts)
+    - [ECharts能够支持哪些图表和组件？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
+    - [ECharts有哪些特性？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
+    - [ECharts更新日志在哪里？](#echarts%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97%E5%9C%A8%E5%93%AA%E9%87%8C)
+    - [如何引入ECharts？](#%E5%A6%82%E4%BD%95%E5%BC%95%E5%85%A5echarts)
+    - [如何初始化出一个ECharts实例？](#%E5%A6%82%E4%BD%95%E5%BC%95%E5%85%A5echarts)
     - [j2EE部署echarts时遇到的问题](#j2ee部署echarts时遇到的问题)
   - [数据驱动](#数据驱动)
     - [Formatter](#formatter)
