@@ -1,7 +1,7 @@
 ECharts相关常见问题，欢迎补充！
 ====
 **Table of Contents** 
-  - [ECharts免费吗？](#ECharts免费吗？)
+  - [ECharts免费吗？](#echarts%E5%85%8D%E8%B4%B9%E5%90%97)
   - [如何使用ECharts？](#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8echarts)
     - [ECharts能够支持哪些图表和组件？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
     - [ECharts有哪些特性？](#echarts%E6%9C%89%E5%93%AA%E4%BA%9B%E7%89%B9%E6%80%A7)
