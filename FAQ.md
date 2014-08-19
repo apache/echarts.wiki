@@ -553,7 +553,7 @@ echarts.util.mapData.params.params.UK = {
 
 
 ### Linux下的动画支持
-- Q: 1.4的不支持linux下边的firefox浏览器？请问怎么解决?
+- Q: ubuntu下firefox散点图无法显示是什么问题？请问怎么解决?
 - A: Linux下firefox 动画支持有问题，把animation设置为false就行
 
 ### 横坐标数据全部显示
