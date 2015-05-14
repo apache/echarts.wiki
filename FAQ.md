@@ -443,9 +443,14 @@ itemStyle :
      label : 
      {
          formatter : 
-              function (seriesName, dataName, dataValue, percent) {
-                return ....
-              }
+              //删除理由：此formatter在2.2.2已经做改变
+              //function (seriesName, dataName, dataValue, percent) {
+              //  return ....
+              //}
+             formatter: function(params) {
+                  return params.name + ':' + params.percent + '%';
+                }
+
       },
     }
  }</code></pre>
