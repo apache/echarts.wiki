@@ -70,7 +70,7 @@ ECharts相关常见问题，欢迎补充！
 
 ## ECharts免费吗？
 
-是的，即便您是要用到您的商业系统中也是免费的。ECharts基于BSD协议开源，具体的license[点此查看](https://github.com/ecomfe/echarts/blob/master/LICENSE.txt)。感谢您选用ECharts！
+是的，即便您是要用到您的商业系统中也是免费的。ECharts基于BSD协议开源，具体的license[点此查看](https://github.com/ecomfe/echarts/blob/master/LICENSE)。感谢您选用ECharts！
 
 ## 如何使用ECharts？
 ### ECharts能够支持哪些图表和组件？
