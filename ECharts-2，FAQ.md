@@ -1,3 +1,5 @@
+**注：该页是针对 ECharts 2 使用的常见问题**
+
 ECharts相关常见问题，欢迎补充！
 ====
 **Table of Contents** 
