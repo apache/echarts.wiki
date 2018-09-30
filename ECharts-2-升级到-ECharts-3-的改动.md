@@ -39,7 +39,7 @@ myChart.dispatchAction({
 
 ```js
 {
-  label: { normal: { show: true } }
+  label: { normal: { show: true } },
   itemStyle: { normal: {} }
 }
 ```
