@@ -13,12 +13,12 @@ If you wish to make a pull request to the ECharts project, please read the follo
 
 ### Making a Pull Request
 
-1. Name your branch for each issue
-2. Making changes
-3. (Optional) Add test cases
-4. Run test locally
+1. [Name your branch](#name-your-branch) for each issue
+2. Making changes (checkout Wiki [How to debug?](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F))
+3. (Optional) [Add test cases](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F#4-add-test-cases)
+4. [Run test locally](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F#5-run-test-cases)
 5. Commit your changes following [Git Message Standard](#git-message-standard)
-6. Push to remote and create a pull request
+6. Push to remote and [create a pull request](#create-a-pull-request)
 7. Wait for the code review
 
 ## Finding Easy Issues to Fix
@@ -47,11 +47,18 @@ to check the the code style.
 
 Fork ECharts project into your own project. Checkout a branch from master branch named `fix-xxxx` for each issue, where xxxx is the issue id related. If there's no related issue, you need to create one in most cases to describe what's wrong or what new feature is required.
 
+```bash
+git checkout master
+git pull
+git checkout -b fix-xxx
+```
+
 If you are a committer of the `apache/incubator-echarts` project, which means you have the write access to the project, you still need to push to a new branch (by `git push origin HEAD:refs/heads/fix-xxxx`) and use pull request to push your code. You cannot push code directly to `master` branch, otherwise it will be rejected by GitHub.
 
 
 ## How to Debug ECharts
 
+Checkout Wiki: [How to debug?](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F)
 
 
 ## Git Message Standard
@@ -93,3 +100,7 @@ feat(pie): provide two label layouts. close #1234
 * **svg/ie/...**: Environments
 * ...
 
+
+## Create a pull request
+
+Fill in the templates when you create a pull request.
