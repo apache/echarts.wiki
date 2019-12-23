@@ -129,5 +129,5 @@ It will run all the test cases under `~/workspace/echarts/test` automatically to
 
 ### Next Steps
 
-Please checkout [How to make a pull request?](https://github.com/apache/incubator-echarts/wiki/How-to-make-a-pull-request-to-the-ECharts-project%3F).
+Please checkout [How to make a pull request](https://github.com/apache/incubator-echarts/wiki/How-to-make-a-pull-request-to-the-ECharts-project).
 
