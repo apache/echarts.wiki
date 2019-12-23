@@ -1,4 +1,4 @@
-The following steps help you to set up a developing environment for ECharts.
+The following steps help you to set up the developing environment for ECharts.
 
 ### 1. Clone the ECharts project
 
