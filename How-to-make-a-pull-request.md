@@ -15,8 +15,8 @@ If you wish to make a pull request to the ECharts project, please read the follo
 
 1. [Name your branch](#name-your-branch) for each issue
 2. Making changes (checkout Wiki [How to debug?](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F))
-3. (Optional) [Add test cases](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F#4-add-test-cases)
-4. [Run test locally](https://github.com/apache/incubator-echarts/wiki/How-to-debug%3F#5-run-test-cases)
+3. (Optional) [Add test cases](#add-a-test-case)
+4. [Run test locally](#run-test-cases)
 5. Commit your changes following [Git Message Standard](#git-message-standard)
 6. Push to remote and [create a pull request](#create-a-pull-request)
 7. Wait for the code review
