@@ -37,6 +37,8 @@ ln -s ~/workspace/zrender node_modules/zrender
 # Notice: must run as administrator
 cd workspace/echarts
 rd /s node_modules/zrender
+# "..\..\zrender" is a relative path
+# It can be replaced with your actual absolute path of zrender
 mklink /D "node_modules/zrender" "..\..\zrender"
 ```
 
