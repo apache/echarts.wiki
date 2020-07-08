@@ -32,6 +32,15 @@ Sometimes, in order to fix an issue within echarts, changes have to be made insi
 cd ~/workspace/echarts
 rm node_modules/zrender 
 ln -s ~/workspace/zrender node_modules/zrender
+
+# If you are using Windows CMD, please try as follows.
+# Notice: must run as administrator
+cd workspace/echarts
+rd /s node_modules/zrender
+# please replace ${ABSOLUTE_ZRENDER_FOLDER_PATH} 
+# with your actual absolute path of zrender directory
+# for example, "D:\workspace\zrender"
+mklink /D "node_modules/zrender" "${ABSOLUTE_ZRENDER_FOLDER_PATH}"
 ```
 
 You should replace the above path with the path in your environment. Use an absolute path of zrender for the `ln` instruction. 
