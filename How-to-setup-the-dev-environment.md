@@ -37,10 +37,7 @@ ln -s ~/workspace/zrender node_modules/zrender
 # Notice: must run as administrator
 cd workspace/echarts
 rd /s node_modules/zrender
-# please replace ${ABSOLUTE_ZRENDER_FOLDER_PATH} 
-# with your actual absolute path of zrender directory
-# for example, "D:\workspace\zrender"
-mklink /D "node_modules/zrender" "${ABSOLUTE_ZRENDER_FOLDER_PATH}"
+mklink /D "node_modules/zrender" "..\..\zrender"
 ```
 
 You should replace the above path with the path in your environment. Use an absolute path of zrender for the `ln` instruction. 
