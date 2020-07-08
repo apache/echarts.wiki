@@ -26,7 +26,7 @@ cd ~/workspace/zrender
 npm install
 ```
 
-Sometimes, in order to fix an issue within echarts, changes have to be made inside the codebase of zrender. So we need to link zrender to `echarts/node_modules/zrender'.
+Sometimes, in order to fix an issue within echarts, changes have to be made inside the codebase of zrender. So we need to link zrender to `echarts/node_modules/zrender` instead of building zrender from npm.
 
 ```bash
 cd ~/workspace/echarts
