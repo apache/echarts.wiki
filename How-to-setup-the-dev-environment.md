@@ -36,10 +36,10 @@ ln -s ~/workspace/zrender node_modules/zrender
 # If you are using Windows CMD, please try as follows.
 # Notice: must run as administrator
 cd workspace/echarts
-rd /s node_modules/zrender
-# "..\..\zrender" is a relative path
+rd /s "node_modules\\zrender"
+# "..\\..\\zrender" is a relative path
 # It can be replaced with your actual absolute path of zrender
-mklink /D "node_modules/zrender" "..\..\zrender"
+mklink /D "node_modules\\zrender" "..\\..\\zrender"
 ```
 
 You should replace the above path with the path in your environment. Use an absolute path of zrender for the `ln` instruction. 
