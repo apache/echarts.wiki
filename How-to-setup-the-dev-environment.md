@@ -56,13 +56,13 @@ To build the ECharts project and watch source file changes (including ZRender pr
 
 ```bash
 cd ~/workspace/echarts
-node build/build.js --watch
+npm run dev
 ```
 
-To build once:
+To build:
 
 ```bash
-node build/build.js
+npm run release
 ```
 
 Then, open the test cases under `~/workspace/echarts/test` in Web browser. You can add breakpoints under `src` directory. For example, in Chrome Inspect, it looks like:
