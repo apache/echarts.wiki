@@ -59,6 +59,11 @@ cd ~/workspace/echarts
 npm run dev
 ```
 
+To check TypeScript
+```bash
+npm run checktype
+```
+
 To build:
 
 ```bash
