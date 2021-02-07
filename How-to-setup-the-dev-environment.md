@@ -1,5 +1,11 @@
 The following steps help you to set up the developing environment for ECharts.
 
+### Prerequisites
+
+The advised node version is `>=14.0`.
+
+If you have any question about the dev environment, please send an email to `dev@echarts.apache.org`.
+
 ### 1. Clone the ECharts project
 
 If you wish to make pull requests, you should **fork the ECharts project** first. Otherwise, just clone it locally.
