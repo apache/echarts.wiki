@@ -11,7 +11,7 @@ If you have any question about the dev environment, please send an email to `dev
 If you wish to make pull requests, you should **fork the ECharts project** first. Otherwise, just clone it locally.
 
 ```bash
-git clone git@github.com:apache/incubator-echarts.git
+git clone git@github.com:apache/echarts.git
 ```
 
 [ZRender](https://github.com/ecomfe/zrender) is the rendering library under the hood. You need to clone it along with ECharts.
@@ -78,11 +78,11 @@ npm run release
 
 Then, open the test cases under `~/workspace/echarts/test` in Web browser. You can add breakpoints under `src` directory. For example, in Chrome Inspect, it looks like:
 
-![Chrome inspect](https://github.com/apache/incubator-echarts/raw/master/asset/contributing-inspect.png)
+![Chrome inspect](https://github.com/apache/echarts/raw/master/asset/contributing-inspect.png)
 
 
 
 ### Next Steps
 
-Please checkout [How to make a pull request](https://github.com/apache/incubator-echarts/wiki/How-to-make-a-pull-request-to-the-ECharts-project).
+Please checkout [How to make a pull request](https://github.com/apache/echarts/wiki/How-to-make-a-pull-request-to-the-ECharts-project).
 
