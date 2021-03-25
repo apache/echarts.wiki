@@ -84,5 +84,5 @@ Then, open the test cases under `~/workspace/echarts/test` in Web browser. You c
 
 ### Next Steps
 
-Please checkout [How to make a pull request](https://github.com/apache/echarts/wiki/How-to-make-a-pull-request-to-the-ECharts-project).
+Please checkout [How to make a pull request](https://github.com/apache/echarts/wiki/How-to-make-a-pull-request).
 
