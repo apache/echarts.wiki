@@ -71,7 +71,7 @@ Check the file `~/workspace/echarts/test/dataZoom-action.html` as an example.
 
 Each file can be regarded as a **test suite** and each chart in the file can be regarded as a **test case**,
 which contains one or multiple expected results (check points).
-If a feature or bug is related to a chart type or a component type, probably it should belongs to
+If a feature or bug is related to a chart type or a component type, probably it should belong to
 a test file named `chartOrComponentType-someSubCategory.html`. Or some common feature is related
 to multiple charts or components or has nothing to do with chart and component, probably it should
 belong to a test file named `featureName-someSubCateogory.html`.
