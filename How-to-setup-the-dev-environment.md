@@ -67,6 +67,7 @@ Sometimes, in order to fix an issue within echarts, changes have to be made insi
 cd ~/workspace/echarts
 rm node_modules/zrender 
 ln -s ~/workspace/zrender node_modules/zrender
+```
 
 You should replace the above path with the path in your environment. Use an absolute path of zrender for the `ln` instruction. 
 
