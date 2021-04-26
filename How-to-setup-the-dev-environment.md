@@ -26,7 +26,7 @@ npm install
 If the installed zrender version doesn't match the latest code of echarts. Please try using [zrender-nightly](https://www.npmjs.com/package/zrender-nightly) instead.
 
 ```bash
-npm install zrender@npm:zrender-nightly
+npm install zrender@npm:zrender-nightly@dev
 ```
 
 ### 3. Run and debug
