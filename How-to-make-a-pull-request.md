@@ -125,8 +125,10 @@ Before making a pull request, you must run `npm run test` locally to do the unit
 Visual tests are optional. If you changed view-related logic, please test the related visual cases. For example, if you add a new layout for pie chart labels, you should run the visual tests of all pie test cases and add new cases if needed.
 
 ```bash
-# puppeteer is not in the devDependencies and needs to be installed manually
-npm install puppeteer --no-save
+# Install puppeteer dependencies.
+cd test/runTest
+npm install
+cd ../../
 npm run test:visual
 ```
 
