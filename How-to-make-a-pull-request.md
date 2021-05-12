@@ -166,7 +166,7 @@ feat(pie): provide two label layouts. close #1234
 
 ### Scopes
 
-`<type>` part could be:
+`<scope>` part could be:
 
 * **pie/line/bar/...**: Series names
 * **visualMap/logAxis/legend/...**: Component names
