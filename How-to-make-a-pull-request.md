@@ -132,7 +132,7 @@ Prepare local build:
 # Visual test uses `dist/echarts.js` 
 # To make a `dist/echarts.js`: 
 npm run release
-# (If using a symbol link zrender, we should `npm run prepublish` in zrender).
+# (If using a symbol link zrender, we should `npm run prepublish` firstly in zrender).
 ```
 
 Run visual test:
