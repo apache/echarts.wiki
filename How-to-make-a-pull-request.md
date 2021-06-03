@@ -120,10 +120,22 @@ var chart = testHelper.create(echarts, 'main0', {
 
 ## Run test cases
 
-Before making a pull request, you must run `npm run test` locally to do the unit tests.
+Before making a pull request, you must run unit test locally:
+```bash
+npm run test
+```
 
 Visual tests are optional. If you changed view-related logic, please test the related visual cases. For example, if you add a new layout for pie chart labels, you should run the visual tests of all pie test cases and add new cases if needed.
 
+Prepare local build:
+```bash
+# visual test will use `dist/echarts.js` 
+# To make a `dist/echarts.js`: 
+npm run release
+# (If using a symbol link zrender, we should `npm run prepublish` in zrender).
+```
+
+Run visual test:
 ```bash
 # Install puppeteer dependencies.
 cd test/runTest
