@@ -129,7 +129,7 @@ Visual tests are optional. If you changed view-related logic, please test the re
 
 Prepare local build:
 ```bash
-# visual test will use `dist/echarts.js` 
+# Visual test uses `dist/echarts.js` 
 # To make a `dist/echarts.js`: 
 npm run release
 # (If using a symbol link zrender, we should `npm run prepublish` in zrender).
