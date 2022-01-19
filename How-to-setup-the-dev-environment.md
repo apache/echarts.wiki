@@ -64,6 +64,8 @@ Please checkout [How to make a pull request](https://github.com/apache/echarts/w
 Sometimes, in order to fix an issue within echarts, changes have to be made inside the codebase of zrender. So we need to link zrender to `echarts/node_modules/zrender` instead of building zrender from npm.
 
 ```bash
+cd ~/workspace
+git clone git@github.com:ecomfe/zrender.git # Or your forked zrender repo
 cd ~/workspace/echarts
 rm node_modules/zrender 
 ln -s ~/workspace/zrender node_modules/zrender
