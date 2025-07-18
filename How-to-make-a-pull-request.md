@@ -120,9 +120,10 @@ var chart = testHelper.create(echarts, 'main0', {
 
 ### Some notice of writing test cases
 
-1. Every test case should have a title to describe the feature to test.
-2. New test cases needs to been added at the bottom of each test file. To avoid the changed layout fail the recorded interactions.
-3. Test case should reflect the objectives of the test on the screenshot. For example, the animation duration needs to be long so the screenshot will be the intermediate state instead of the final state. The final state can't reflect the animation process.
+1. Every test case should have a **title** to describe the feature to test.
+2. **The chart width must not over `800px`**, since the visual test uses a fixed page width `800px`.
+3. New test cases needs to been added at the bottom of each test file. If you need to modify the existing test case, **do not change the height** of both the chart, title area, buttons area (based on the page width `800px`). This is to avoid the changed layout fail the recorded interactions in the visual test.
+4. Test case should reflect the objectives of the test on the screenshot. For example, the animation duration needs to be long so the screenshot will be the intermediate state instead of the final state. The final state can't reflect the animation process.
 
 
 ## Run test cases
