@@ -18,7 +18,7 @@ If you wish to make a pull request to the ECharts project, please read the follo
 3. (Optional) [Add test cases](#add-a-test-case)
 4. [Run test locally](#run-test-cases)
 5. Commit your changes following [Git Message Standard](#git-message-standard)
-    > Please **DO NOT** commit the files in [i18n](https://github.com/apache/echarts/tree/master/i18n) and [dist](https://github.com/apache/echarts/tree/master/dist) folders in a non-release pull request. These folders are for release use only.
+    > Please **DO NOT** commit the files in [dist](https://github.com/apache/echarts/tree/master/dist), [i18n](https://github.com/apache/echarts/tree/master/i18n), and [ssr/client/dist](https://github.com/apache/echarts/tree/master/ssr/client/dist) folders in a non-release pull request. These folders are for release use only.
 
 6. Push to remote and [create a pull request](#create-a-pull-request)
 7. Wait for the code review
