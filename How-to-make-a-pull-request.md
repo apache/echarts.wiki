@@ -107,7 +107,7 @@ npm run mktest2 bar-action
 npm run mktest3 bar-action
 
 # Create a test file named "echarts/test/bar-action.html" with an initial chart
-# and some HTML Canvas operations debugging utilities. (since echarts@6.1.0)
+# and some HTML Canvas operation debugging utilities. (since echarts@6.1.0)
 npm run mktest:canvas:debug bar-action
 
 # Create a test file named "echarts/test/bar-action.html" with 5 initial charts.
