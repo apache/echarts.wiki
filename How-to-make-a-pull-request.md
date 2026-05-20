@@ -93,11 +93,24 @@ If an existing file found, add the test case to the file.
 Otherwise, add a new test file by commands as follows:
 
 ```shell
-# Make a file named "bar-action.html" in directory "echarts/test" with 1 initial chart.
+# Make a test file named "echarts/test/bar-action.html" with an initial chart.
 npm run mktest bar-action
 # or `npm run mktest bar-action.html`
 
-# Make a file named "bar-action.html" in directory "echarts/test" with 5 initial charts.
+# Create a test file named "echarts/test/bar-action.html" with an initial chart
+# and sample "select" inputs, providing a common pattern for customizing echarts
+# options within a single case. (since echarts@6.1.0)
+npm run mktest2 bar-action
+
+# Create a test file named "echarts/test/bar-action.html" with an initial chart
+# and various types of sample inputs and test utilities. (since echarts@6.1.0)
+npm run mktest3 bar-action
+
+# Create a test file named "echarts/test/bar-action.html" with an initial chart
+# and some HTML Canvas operations debugging utilities.
+npm run mktest:canvas:debug bar-action
+
+# Make a test file named "echarts/test/bar-action.html" with 5 initial charts.
 npm run mktest bar-action 5
 ```
 
